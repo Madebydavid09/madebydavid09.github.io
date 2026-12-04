@@ -1,0 +1,62 @@
+{
+  "albums": [
+    {
+      "id": "diana",
+      "prefix": "Diana",
+      "photos": [
+        "Diana1.jpg",
+        "Diana2.jpg",
+        "Diana3.jpg"
+      ]
+    },
+    {
+      "id": "fll",
+      "prefix": "FLL",
+      "photos": [
+        "FLL.jpg",
+        "FLL1.jpg",
+        "FLL2.jpg",
+        "FLL3.jpg",
+        "FLL4.jpg",
+        "FLL5.jpg",
+        "FLL6.jpg",
+        "FLL7.jpg",
+        "FLL8.jpg",
+        "FLL9.jpg"
+      ]
+    },
+    {
+      "id": "pharmakademia",
+      "prefix": "PharmAkademia",
+      "photos": [
+        "PharmAkademia.jpg",
+        "PharmAkademia-2.jpg",
+        "PharmAkademia-3.jpg",
+        "PharmAkademia-4.jpg",
+        "PharmAkademia-5.jpg",
+        "PharmAkademia-6.jpg",
+        "PharmAkademia-7.jpg",
+        "PharmAkademia-8.jpg",
+        "PharmAkademia-9.jpg",
+        "PharmAkademia-10.jpg",
+        "PharmAkademia-11.jpg",
+        "PharmAkademia-12.jpg",
+        "PharmAkademia-13.jpg",
+        "PharmAkademia-14.jpg",
+        "PharmAkademia-15.jpg",
+        "PharmAkademia-16.jpg",
+        "PharmAkademia-17.jpg",
+        "PharmAkademia-18.jpg"
+      ]
+    },
+    {
+      "id": "street",
+      "prefix": "Street",
+      "photos": [
+        "Street.jpg",
+        "Street1.jpg",
+        "Street2.jpg"
+      ]
+    }
+  ]
+}

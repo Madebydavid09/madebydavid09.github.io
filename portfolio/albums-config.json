@@ -1,0 +1,32 @@
+{
+  "_navod": [
+    "Tento subor urcuje NAZVY a KATEGORIE albumov. Fotky sa do albumov skladaju automaticky podla nazvu suboru.",
+    "Klucom v casti albums je zaciatok nazvu fotiek malymi pismenami, bez diakritiky a medzier (napr. fotky Street1.jpg a Street2.jpg -> kluc street).",
+    "title = nazov, ktory sa ukaze v karte. category = sekcia, v ktorej sa album zobrazi (musi byt rovnaka ako v categories, alebo je to nova sekcia).",
+    "Novy album bez zapisu sa zobrazi v sekcii Dalsie albumy pod nazvom podla fotiek. Chces ho zaradit inam? Pridaj riadok ako tie nizsie.",
+    "Volitelne: cover = nazov fotky, ktora sa ma ukazat ako nahlad albumu (inak sa vezme prva fotka)."
+  ],
+  "categories": [
+    "Street fotografia",
+    "Portrétna fotografia",
+    "Eventová fotografia"
+  ],
+  "albums": {
+    "street": {
+      "title": "Street",
+      "category": "Street fotografia"
+    },
+    "diana": {
+      "title": "Portréty",
+      "category": "Portrétna fotografia"
+    },
+    "fll": {
+      "title": "FLL na SPŠE Hálova16",
+      "category": "Eventová fotografia"
+    },
+    "pharmakademia": {
+      "title": "PharmAkademia",
+      "category": "Eventová fotografia"
+    }
+  }
+}
