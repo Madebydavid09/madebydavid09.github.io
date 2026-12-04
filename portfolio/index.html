@@ -184,23 +184,13 @@ footer .brand img{height:22px;}
   ================================================================
   ALBUMY (karty ako tlacidla, po kliknuti sa otvori galeria)
 
-  Kazda karta = jeden album: nahladova fotka hore, dole nazov, pocet fotiek a sipka.
-  Pri prejdeni mysou sa spodna cast karty vyplni bielou (rovnako ako tlacidlo Kontakt).
+  Albumy sa skladaju AUTOMATICKY, v tomto kode ich nepridavas:
+  - fotky nahraj do priecinka "portfolio" s nazvom  NazovAlbumu1.jpg, NazovAlbumu2.jpg ...
+    (vsetky fotky s rovnakym zaciatkom nazvu tvoria jeden album)
+  - zoznam fotiek robi GitHub sam (subor albums.json)
+  - nadpis albumu a kategoriu nastavis v subore albums-config.json
 
-  AKO PRIDAT DALSI ALBUM VEDLA TOHTO:
-  - skopiruj celu kartu <button class="album-card">...</button> z HTML
-    (najdi ju nizsie v sekcii "Eventova fotografia")
-  - vloz ju HNED ZA poslednu kartu, VNUTRI toho isteho <div class="sub-grid albums">
-  - v kopii premenuj data-album a openAlbum('...') na novy nazov (napr. "svadba"),
-    zmen nahladovu fotku (src) a nazov (album-name)
-  - dole v <script> v "const albums" pridaj novy riadok s fotkami noveho albumu
-  - karty sa same poukladaju vedla seba a zalomia na dalsi riadok, ked uz nie je miesto
-
-  Sirku karty menis nizsie v ".sub-grid.albums" (cislo 240px).
-
-  AKO PRIDAT ALBUM POD TOTO (ako uplne novu podkategoriu s vlastnym nadpisom):
-  - to uz nie je "vedla", ale NOVA PODKATEGORIA (novy riadok/sekcia so svojim <h3>)
-  - postupuj podla navodu "NOVA FOTO PODKATEGORIA" o kus nizsie v HTML kode
+  Tu v CSS menis len vzhlad kariet: sirku karty v ".sub-grid.albums" (cislo 240px).
   ================================================================
 */
 .sub-grid.albums{grid-template-columns:repeat(auto-fill,240px);justify-content:start;}
@@ -228,6 +218,7 @@ footer .brand img{height:22px;}
 .album-card:hover .album-meta{color:#555;}
 .album-card:hover .album-arrow{border-color:#000;}
 .album-card:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+.albums-msg{color:var(--dim);font-size:14px;}
 @media(max-width:640px){
   .sub-grid.albums{grid-template-columns:repeat(2,1fr);gap:12px;}
   .album-info{padding:10px 12px;}
@@ -346,73 +337,15 @@ footer .brand img{height:22px;}
   ===================================================== -->
   <div class="main-group" id="group-foto">
 
-    <div class="subcat">
-      <h3>Street fotografia</h3>
-      <div class="sub-grid">
-      <div class="pf-photo"><img src="Street.jpg" alt="Street fotografia, snímka 1" style="width:100%;height:100%;object-fit:cover;"></div>
-      <div class="pf-photo"><img src="Street1.jpg" alt="Street fotografia, snímka 2" style="width:100%;height:100%;object-fit:cover;"></div>
-      <div class="pf-photo"><img src="Street2.jpg" alt="Street fotografia, snímka 3" style="width:100%;height:100%;object-fit:cover;"></div>
-      </div>
-    </div>
-
-    <div class="subcat">
-      <h3>Portrétna fotografia</h3>
-      <div class="sub-grid">
-      <div class="pf-photo"><img src="Diana1.jpg" alt="Portrétna fotografia, snímka 1" style="width:100%;height:100%;object-fit:cover;"></div>
-      <div class="pf-photo"><img src="Diana2.jpg" alt="Portrétna fotografia, snímka 2" style="width:100%;height:100%;object-fit:cover;"></div>
-      <div class="pf-photo"><img src="Diana3.jpg" alt="Portrétna fotografia, snímka 3" style="width:100%;height:100%;object-fit:cover;"></div>
-      </div>
-    </div>
-
-    <div class="subcat">
-      <h3>Eventová fotografia</h3>
-      <div class="sub-grid albums">
-      <!-- ====================================================================
-           ALBUMY (karty ako tlacidla). Kazda karta = jeden album.
-
-           Ak chces ZMENIT album, v karte zmen:
-           - src="FLL.jpg"                    nahladova fotka albumu
-           - text v <span class="album-name"> nazov, ktory sa ukaze v karte
-           - data-album="fll" a onclick="openAlbum('fll')"  oba na ten isty novy nazov
-             (musi sediet s nazvom v "const albums" dole v <script>)
-
-           Ak chces PRIDAT DALSI album vedla: skopiruj celu kartu <button class="album-card">...</button>
-           a vloz ju hned za poslednu kartu (vnutri tohto <div class="sub-grid albums">),
-           potom zmen nazvy a v "const albums" dole pridaj novy riadok s fotkami.
-      ==================================================================== -->
-      <button type="button" class="album-card" data-album="fll" onclick="openAlbum('fll')">
-        <span class="album-cover"><img src="FLL.jpg" alt="Fll"></span>
-        <span class="album-info">
-          <span class="album-text">
-            <span class="album-name">FLL na SPŠE Hálova16</span>
-            <span class="album-meta"><span class="album-count">0 fotiek</span></span>
-          </span>
-          <span class="album-arrow" aria-hidden="true">→</span>
-        </span>
-      </button>
-      <button type="button" class="album-card" data-album="pharmakademia" onclick="openAlbum('pharmakademia')">
-        <span class="album-cover"><img src="PharmAkademia.jpg" alt="PA"></span>
-        <span class="album-info">
-          <span class="album-text">
-            <span class="album-name">PharmAkademia</span>
-            <span class="album-meta"><span class="album-count">0 fotiek</span></span>
-          </span>
-          <span class="album-arrow" aria-hidden="true">→</span>
-        </span>
-      </button>
-      </div>
-    </div>
-
     <!-- ====================================================================
-         NOVA FOTO PODKATEGORIA - ako pridať celú novú (napr. "Portrét"):
-         1. Skopíruj CELÝ blok jednej existujúcej podkategórie vyššie —
-            od riadku <div class="subcat"> až po jej zodpovedajúci uzatvárací </div>
-            (teda aj s <h3> aj s <div class="sub-grid">...</div> vnútri)
-         2. Vlož skopírovaný blok sem, na miesto tohto komentára
-         3. V <h3>...</h3> zmeň názov na svoju novú kategóriu (napr. "Portrét")
-         4. Vnútri sub-grid buď nechaj jednu ukážkovú "+ pridaj fotku" dlaždicu,
-            alebo rovno vlož vlastné fotky / album (pozri návod pri albumoch vyššie)
+         FOTO ALBUMY SA SKLADAJU AUTOMATICKY (nic v tomto kode nemenis)
+         - Fotky nahraj do priecinka "portfolio" s nazvom: NazovAlbumu1.jpg, NazovAlbumu2.jpg ...
+           Vsetky fotky s rovnakym zaciatkom nazvu tvoria jeden album
+           (napr. Street.jpg, Street1.jpg, Street2.jpg = album "Street").
+         - Zoznam fotiek vytvara GitHub sam (subor albums.json), obvykle do minuty po nahrati.
+         - Nadpis albumu a kategoriu (sekciu) nastavis v subore albums-config.json.
     ==================================================================== -->
+    <div id="albumsRoot"></div>
 
   </div>
 
@@ -433,47 +366,85 @@ footer .brand img{height:22px;}
 </div>
 
 <script>
-const albums = {
-  'fll': [
-    'FLL.jpg',
-    'FLL1.jpg',
-    'FLL2.jpg',
-    'FLL3.jpg',
-    'FLL4.jpg',
-    'FLL5.jpg',
-    'FLL6.jpg',
-    'FLL7.jpg',
-    'FLL8.jpg',
-    'FLL9.jpg',
-  ],
-  'pharmakademia': [
-    'PharmAkademia.jpg',
-    'PharmAkademia-2.jpg',
-    'PharmAkademia-3.jpg',
-    'PharmAkademia-4.jpg',
-    'PharmAkademia-5.jpg',
-    'PharmAkademia-6.jpg',
-    'PharmAkademia-7.jpg',
-    'PharmAkademia-8.jpg',
-    'PharmAkademia-9.jpg',
-    'PharmAkademia-10.jpg',
-    'PharmAkademia-11.jpg',
-    'PharmAkademia-12.jpg',
-    'PharmAkademia-13.jpg',
-    'PharmAkademia-14.jpg',
-    'PharmAkademia-15.jpg',
-    'PharmAkademia-16.jpg',
-    'PharmAkademia-17.jpg',
-    'PharmAkademia-18.jpg',
-  ],
-};
+const albums = {};        // id albumu -> zoznam fotiek (pouziva galeria)
+const albumTitles = {};   // id albumu -> nazov albumu
 
-document.querySelectorAll('.album-card').forEach(el => {
-  const key = el.dataset.album;
-  const count = (albums[key] || []).length;
-  const badge = el.querySelector('.album-count');
-  if (badge) badge.textContent = count + ' fotiek';
-});
+function fotiekText(n) { return n + (n === 1 ? ' fotka' : (n >= 2 && n <= 4) ? ' fotky' : ' fotiek'); }
+
+// Albumy sa nacitaju automaticky zo suborov albums.json (zoznam fotiek) a albums-config.json (nazvy a kategorie)
+(async function buildAlbums() {
+  const root = document.getElementById('albumsRoot');
+  if (!root) return;
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const msg = (t) => root.appendChild(mk('p', 'albums-msg', t));
+
+  let list;
+  try {
+    const r = await fetch('albums.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    list = (await r.json()).albums || [];
+  } catch (e) { msg('Albumy sa nepodarilo načítať. Skús to prosím neskôr.'); return; }
+
+  let cfg = {};
+  try {
+    const r = await fetch('albums-config.json', { cache: 'no-cache' });
+    if (r.ok) cfg = await r.json();
+  } catch (e) {}
+
+  const meta = cfg.albums || {};
+  const order = Object.keys(meta);
+  const cats = (cfg.categories || []).slice();
+  const byCat = {};
+  list.forEach(a => {
+    if (!a.photos || !a.photos.length) return;
+    const m = meta[a.id] || {};
+    const category = m.category || 'Ďalšie albumy';
+    if (!cats.includes(category)) cats.push(category);
+    albums[a.id] = a.photos.map(encodeURIComponent);
+    albumTitles[a.id] = m.title || a.prefix;
+    (byCat[category] = byCat[category] || []).push({ id: a.id, cover: encodeURIComponent(m.cover || a.photos[0]), count: a.photos.length });
+  });
+
+  function makeCard(it) {
+    const btn = mk('button', 'album-card');
+    btn.type = 'button';
+    btn.dataset.album = it.id;
+    btn.addEventListener('click', () => openAlbum(it.id));
+    const cover = mk('span', 'album-cover');
+    const img = document.createElement('img');
+    img.src = it.cover; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    cover.appendChild(img);
+    const info = mk('span', 'album-info');
+    const text = mk('span', 'album-text');
+    text.appendChild(mk('span', 'album-name', albumTitles[it.id]));
+    const meta2 = mk('span', 'album-meta');
+    meta2.appendChild(mk('span', 'album-count', fotiekText(it.count)));
+    text.appendChild(meta2);
+    const arrow = mk('span', 'album-arrow', '→');
+    arrow.setAttribute('aria-hidden', 'true');
+    info.appendChild(text); info.appendChild(arrow);
+    btn.appendChild(cover); btn.appendChild(info);
+    return btn;
+  }
+
+  let shown = 0;
+  cats.forEach(cat => {
+    const items = byCat[cat];
+    if (!items) return;
+    items.sort((x, y) => {
+      const ix = order.indexOf(x.id), iy = order.indexOf(y.id);
+      return (ix < 0 ? 999 : ix) - (iy < 0 ? 999 : iy) || x.id.localeCompare(y.id);
+    });
+    const sub = mk('div', 'subcat');
+    sub.appendChild(mk('h3', '', cat));
+    const grid = mk('div', 'sub-grid albums');
+    items.forEach(it => grid.appendChild(makeCard(it)));
+    sub.appendChild(grid);
+    root.appendChild(sub);
+    shown += items.length;
+  });
+  if (!shown) msg('Zatiaľ tu nie sú žiadne albumy.');
+})();
 
 let currentAlbum = [];
 let currentIndex = 0;
@@ -493,6 +464,7 @@ function openAlbum(key) {
   currentAlbum = albums[key] || [];
   if (currentAlbum.length === 0) { alert('Tento album je zatiaľ prázdny.'); return; }
   currentIndex = 0;
+  document.getElementById('lightboxImg').alt = albumTitles[key] || '';
   showImage();
   document.getElementById('lightbox').classList.add('open');
   preloadAlbum(currentAlbum);
